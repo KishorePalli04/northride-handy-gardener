@@ -1,0 +1,393 @@
+/* ==========================================================================
+   North Ryde Handy Gardener — main stylesheet
+   ========================================================================== */
+
+:root {
+  --green-900: #1c3a2a;
+  --green-700: #2d5a3d;
+  --green-600: #3a7050;
+  --green-500: #4a8a63;
+  --green-100: #e4efe7;
+  --green-50:  #f2f7f3;
+  --cream:     #faf8f2;
+  --amber:     #f5b820;
+  --ink:       #22302a;
+  --ink-soft:  #5a6b62;
+  --white:     #ffffff;
+  --radius:    14px;
+  --shadow:    0 6px 24px rgba(28, 58, 42, 0.10);
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: min(1120px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--green-900);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  margin-bottom: 0.75rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--green-600);
+  margin-bottom: 0.5rem;
+}
+
+.section-sub {
+  color: var(--ink-soft);
+  max-width: 42rem;
+  margin-bottom: 2.5rem;
+}
+
+.accent { color: var(--green-600); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  background: var(--green-700);
+  color: var(--white);
+  box-shadow: var(--shadow);
+}
+.btn-primary:hover { background: var(--green-600); }
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--green-700);
+  border: 2px solid var(--green-100);
+}
+.btn-secondary:hover { border-color: var(--green-500); }
+
+.btn-lg { padding: 0.9rem 1.8rem; font-size: 1.05rem; }
+.btn-xl { padding: 1.1rem 2.4rem; font-size: 1.2rem; }
+
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 248, 242, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--green-100);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--green-900);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.brand-mark { font-size: 1.5rem; }
+.brand-name em { font-style: normal; color: var(--green-600); }
+
+.site-nav {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.site-nav a:hover { color: var(--green-600); }
+
+.header-call {
+  background: var(--green-700);
+  color: var(--white);
+  font-size: 0.95rem;
+}
+.header-call:hover { background: var(--green-600); }
+
+/* ---------- Hero ---------- */
+.hero {
+  background:
+    radial-gradient(ellipse at 85% 15%, var(--green-100) 0%, transparent 55%),
+    linear-gradient(180deg, var(--green-50) 0%, var(--cream) 100%);
+  padding: clamp(3.5rem, 8vw, 6.5rem) 0;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--white);
+  border: 1px solid var(--green-100);
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.25rem;
+}
+
+.stars {
+  color: var(--amber);
+  letter-spacing: 0.1em;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+  margin-bottom: 1rem;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+  max-width: 34rem;
+  margin-bottom: 1.75rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  list-style: none;
+  color: var(--green-700);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.hero-art { display: flex; justify-content: center; }
+
+.leaf-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.25rem 2rem;
+  text-align: center;
+  max-width: 18rem;
+  border-top: 5px solid var(--green-500);
+}
+
+.leaf-emoji { font-size: 3rem; display: block; margin-bottom: 0.75rem; }
+
+.leaf-quote {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--green-900);
+}
+
+/* ---------- Services ---------- */
+.services { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.service-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 2rem 1.75rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--green-100);
+  transition: transform 0.2s ease;
+}
+
+.service-card:hover { transform: translateY(-4px); }
+
+.service-icon {
+  font-size: 2rem;
+  background: var(--green-50);
+  width: 3.5rem;
+  height: 3.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  margin-bottom: 1.1rem;
+}
+
+.service-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.service-card p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* ---------- Why Us ---------- */
+.why-us {
+  background: var(--green-900);
+  color: var(--white);
+  padding: clamp(3.5rem, 8vw, 6rem) 0;
+}
+
+.why-us .eyebrow { color: var(--amber); }
+.why-us h2 { color: var(--white); margin-bottom: 2.5rem; }
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.why-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--amber);
+  margin-bottom: 0.4rem;
+}
+
+.why-item p { color: rgba(255, 255, 255, 0.85); }
+
+/* ---------- Contact ---------- */
+.contact { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+
+.contact-inner { text-align: center; }
+
+.contact-sub { margin-inline: auto; margin-bottom: 2rem; }
+
+.contact-area {
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--green-50);
+  border-top: 1px solid var(--green-100);
+  padding: 1.5rem 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.site-footer a {
+  color: var(--green-700);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ---------- Sticky mobile call bar ---------- */
+.sticky-call {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: var(--green-700);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  padding: 1rem;
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 16px rgba(28, 58, 42, 0.25);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-art { display: none; }
+  .site-nav { display: none; }
+}
+
+@media (max-width: 640px) {
+  /* Show the sticky call bar on phones and hide the header call button
+     so there's a single, unmissable call-to-action. */
+  .sticky-call { display: flex; }
+  .header-call { display: none; }
+
+  /* Leave room so the sticky bar never covers page content. */
+  body { padding-bottom: 4.5rem; }
+
+  .hero-actions .btn { width: 100%; justify-content: center; }
+}
